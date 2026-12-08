@@ -1,0 +1,148 @@
+/* ===== Paleta EcoCampus (documento revisado) · regla 60-30-10 ===== */
+:root{
+  --id:#2E7D32;      /* verde de identidad: marca y detalles */
+  --nav:#1F4D4F;     /* verde azulado: encabezados y navegación */
+  --ok:#16A34A;      /* verde de éxito: solo etiqueta "Resuelto" */
+  --info:#2563EB;    /* azul informativo: foco, enlaces, "En proceso" */
+  --ambar:#F2B84B;   /* ámbar: prioridad media (solo acento) */
+  --txt:#263238;     /* grafito: texto principal */
+  --fondo:#F4F7F4;   /* 60% base neutra */
+  --borde:#D9E2DC;
+  --btn:#1B5E20;     /* botón principal con texto blanco */
+}
+*{box-sizing:border-box;margin:0}
+body{font-family:"Segoe UI",system-ui,sans-serif;color:var(--txt);background:var(--fondo);min-height:100vh;line-height:1.45}
+:focus-visible{outline:3px solid var(--info);outline-offset:2px}
+h2{font-size:1.1rem;color:var(--nav);margin-bottom:10px}
+small{display:block;opacity:.75;font-size:.78rem}
+.card{background:#fff;border:1px solid var(--borde);border-radius:12px;padding:16px}
+.fila{display:flex;align-items:center;gap:10px}
+.acciones{margin-top:8px;justify-content:flex-end}
+
+/* Estructura (30%) */
+.topbar{position:sticky;top:0;z-index:5;display:flex;gap:16px;align-items:center;padding:10px 20px;
+  background:var(--nav);color:#fff;border-bottom:4px solid var(--id)}
+.logo{font-weight:800;font-size:1.35rem}
+.logo small{display:inline;margin-left:6px;font-weight:600;opacity:.9}
+.sesion{margin-left:auto;display:flex;gap:8px;align-items:center}
+.buscar{flex:1;max-width:340px;padding:9px 14px;border-radius:8px;border:2px solid transparent;font:inherit}
+.layout{display:grid;grid-template-columns:200px minmax(0,640px) 260px;gap:20px;justify-content:center;padding:20px}
+.menu,.lateral{height:fit-content;position:sticky;top:84px}
+.lateral{display:flex;flex-direction:column;gap:16px}
+.menu a{display:block;padding:10px 12px;border-radius:8px;color:var(--nav);text-decoration:none;font-weight:600}
+.menu a:hover{background:var(--fondo);box-shadow:inset 0 0 0 2px var(--borde)}
+.menu a.activo{background:var(--fondo);border-left:4px solid var(--id)}
+.feed{display:flex;flex-direction:column;gap:16px}
+
+/* Formularios: etiquetas siempre visibles */
+label,.etq{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:.9rem;color:var(--nav)}
+input,select,textarea{font:inherit;font-weight:400;padding:10px 12px;border:2px solid var(--borde);
+  border-radius:8px;background:#fff;color:var(--txt)}
+input:hover,select:hover,textarea:hover{border-color:var(--nav)}
+#nuevo,dialog form{display:flex;flex-direction:column;gap:12px}
+.ayuda{font-size:.85rem;min-height:1.2em}
+.error{font-weight:600;min-height:1.2em;font-size:.85rem}
+
+/* Botones: normal, hover, focus, pressed, disabled, loading */
+.btn,.reacciones button{cursor:pointer;font:inherit;font-weight:600;padding:9px 18px;border-radius:8px;
+  border:2px solid var(--btn);background:var(--btn);color:#fff;transition:box-shadow .15s}
+.btn:hover:not(:disabled){background:#144a18;box-shadow:0 0 0 3px var(--borde)}
+.btn:active:not(:disabled){background:#0F3A14;transform:translateY(1px)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.sec{background:#fff;color:var(--nav);border-color:var(--nav)}
+.btn.sec:hover:not(:disabled){background:var(--fondo)}
+.btn.sec:active:not(:disabled){background:var(--borde)}
+.cargando::before{content:"";display:inline-block;width:1em;height:1em;margin-right:8px;vertical-align:-2px;
+  border:3px solid rgba(255,255,255,.5);border-top-color:#fff;border-radius:50%;animation:giro .8s linear infinite}
+@keyframes giro{to{transform:rotate(360deg)}}
+
+/* Zona de fotografía: vacía · subiendo · lista · error */
+.zona{margin-top:4px;padding:16px;border:2px dashed var(--nav);border-radius:12px;background:var(--fondo)}
+.zona.arrastrando{border-style:solid;background:#fff;box-shadow:0 0 0 3px var(--info)}
+.z{display:none}
+.zona[data-estado=vacia] .z-vacia{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;cursor:pointer}
+.zona:not([data-estado=vacia]) .z-subida{display:flex;gap:14px;align-items:center}
+.zona img{width:96px;height:96px;object-fit:cover;border-radius:8px;border:1px solid var(--borde)}
+.zona .info{flex:1;min-width:0}
+.zona .fila{flex-wrap:wrap;margin-top:8px}
+.zona progress{width:100%;height:12px;accent-color:var(--info)}
+.zona:not([data-estado=subiendo]) progress{display:none}
+.zona[data-estado=subiendo] #cambiar,.zona[data-estado=subiendo] #quitar,#reintentar{display:none}
+.zona[data-estado=error] #reintentar{display:inline-block}
+.zona[data-estado=error] img{opacity:.4}
+#zNombre{font-weight:600;overflow-wrap:anywhere}
+
+/* Reportes */
+.post p{margin:10px 0 0}
+.fila .meta{min-width:0}
+.avatar{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;
+  background:var(--id);color:#fff;font-weight:700}
+.avatar.mini{width:30px;height:30px;font-size:.8rem}
+.foto{display:block;width:100%;max-height:420px;object-fit:cover;margin-top:12px;border-radius:8px;border:1px solid var(--borde)}
+
+/* Estado: siempre texto + símbolo, nunca solo color */
+.estado{display:inline-flex;align-items:center;gap:4px;margin-left:auto;padding:3px 10px;border:2px solid;
+  border-radius:999px;font-size:.78rem;font-weight:700;white-space:nowrap}
+.lateral .estado{margin-left:0}
+.e-pendiente{color:var(--txt);border-color:var(--txt);background:#fff}
+.e-proceso{color:var(--info);border-color:var(--info);background:#EFF4FF}
+.e-resuelto{color:#15803D;border-color:var(--ok);background:#F0FDF4}
+.leyenda{list-style:none;display:flex;flex-direction:column;gap:10px;font-size:.88rem}
+.leyenda .estado{margin-bottom:2px}
+
+/* Prioridad: línea lateral + texto (ámbar solo como acento) */
+.post.p-baja,.post.p-media,.post.p-alta{border-left-width:6px}
+.p-baja{border-left-color:#9AA9A0}.p-media{border-left-color:var(--ambar)}.p-alta{border-left-color:var(--txt)}
+.prio{font-size:.8rem;font-weight:700;margin-top:10px}
+.prio[hidden]{display:none}
+
+/* Panel del personal (solo se muestra al rol PERSONAL) */
+.solo-personal{display:none}
+[data-rol=personal] .solo-personal{display:block}
+.gestion{display:none}
+[data-rol=personal] .gestion{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-top:12px;
+  padding:12px;border-radius:8px;background:var(--fondo);border:1px solid var(--borde)}
+[data-sesion=fuera] .solo-sesion,[data-sesion=dentro] .solo-fuera{display:none!important}
+
+/* Comentarios */
+.comentarios{margin-top:14px;padding-top:12px;border-top:1px solid var(--borde);font-size:.9rem}
+.comentario{display:flex;gap:8px;margin-bottom:8px;align-items:flex-start}
+.globo{position:relative;padding:6px 30px 6px 12px;border:1px solid var(--borde);border-radius:12px;
+  background:var(--fondo);overflow-wrap:anywhere}
+.globo img{display:block;max-width:100%;max-height:220px;margin-top:6px;border-radius:8px}
+.borrar{position:absolute;top:4px;right:6px;border:0;background:none;cursor:pointer;color:var(--txt);font-weight:800}
+.nuevo-com{display:flex;gap:8px;margin-top:8px}
+.nuevo-com input[name=texto]{flex:1}
+.clip{cursor:pointer;font-size:1.3rem;flex-direction:row}
+label.ok{outline:2px solid var(--id);outline-offset:2px;border-radius:8px}
+.aviso{font-size:.85rem;opacity:.8}
+
+dialog{border:0;padding:0;margin:auto;background:transparent;width:min(92vw,380px)}
+dialog::backdrop{background:rgba(38,50,56,.5)}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:20;padding:10px 18px;
+  border-radius:8px;background:var(--txt);color:#fff}
+#toast[hidden]{display:none}
+
+@media(max-width:1000px){.layout{grid-template-columns:1fr}.menu,.lateral{position:static}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation-duration:2.5s!important}}
+
+/* ===== Cambios solicitados ===== */
+:root{--error:#B42318}
+dialog{margin:auto}
+[aria-invalid=true]{border-color:var(--error);box-shadow:0 0 0 3px rgba(180,35,24,.25)}
+.error{color:var(--error)}
+#bienvenida{max-width:480px;margin:12vh auto;text-align:center}
+#bienvenida h1{color:var(--nav);margin-bottom:10px}
+#bienvenida p{margin-bottom:16px}
+.autor{font-weight:700;color:var(--nav);text-decoration:none}
+.autor:hover{text-decoration:underline}
+
+/* Ocultar de verdad los elementos con el atributo hidden (el campo Nombre en el inicio de sesión) */
+[hidden]{display:none!important}
+
+/* ===== Página de perfil ===== */
+[data-vista=perfil] #card-nuevo,[data-vista=perfil] .lateral{display:none}
+[data-vista=perfil] .layout{grid-template-columns:200px minmax(0,640px)}
+#perfil{display:flex;align-items:center;gap:20px}
+#perfil h2{margin-bottom:2px}
+.avatar.grande{width:96px;height:96px;font-size:2.6rem}

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EcoCampus · CETIS 026</title>
+<link rel="stylesheet" href="/styles.css">
+<script src="/app.js" defer></script>
+</head>
+<body data-sesion="fuera" data-rol="estudiante">
+<header class="topbar">
+  <div class="logo">🌱 EcoCampus <small>CETIS 026</small></div>
+  <input class="buscar" type="search" placeholder="Buscar reportes o personas (Enter)..." aria-label="Buscar reportes o personas">
+  <div class="sesion">
+    <button class="btn solo-fuera" id="entrar">Iniciar sesión</button>
+    <span class="solo-sesion">👤 <b id="quien"></b></span>
+    <button class="btn sec solo-sesion" id="miperfil">Mi perfil</button>
+    <button class="btn sec solo-sesion" id="salir">Salir</button>
+  </div>
+</header>
+
+<section id="bienvenida" class="card solo-fuera">
+  <h1>¡Bienvenido a EcoCampus!</h1>
+  <p>Reporta basura, limpieza y mantenimiento en el CETIS 026 y sigue cómo se atiende cada reporte.</p>
+  <button class="btn" id="entrar2">Iniciar sesión o crear cuenta</button>
+</section>
+
+<div class="layout solo-sesion">
+  <nav class="menu card" aria-label="Principal">
+    <a class="activo" href="/">Reportes</a>
+    <a href="/#nuevo">Nuevo reporte</a>
+  </nav>
+
+  <main class="feed">
+    <section class="card solo-sesion" id="card-nuevo" aria-labelledby="t-nuevo">
+      <h2 id="t-nuevo">Nuevo reporte</h2>
+      <form id="nuevo" novalidate>
+        <label>Tipo de incidencia
+          <select name="id_categoria" id="cats" required></select></label>
+        <label>Ubicación
+          <select name="lugar" id="lugares" required></select></label>
+        <label>Descripción
+          <textarea name="descripcion" maxlength="500" rows="3" required placeholder="¿Qué ocurre?"></textarea></label>
+
+        <div role="group" aria-labelledby="etq-foto">
+          <span class="etq" id="etq-foto">Fotografía (opcional)</span>
+          <div class="zona" id="zona" data-estado="vacia">
+            <div class="z z-vacia">
+              <p>Arrastra una fotografía aquí o selecciónala desde tu dispositivo</p>
+              <button type="button" class="btn sec" id="elegir">Elegir fotografía</button>
+            </div>
+            <div class="z z-subida">
+              <img id="miniatura" alt="Vista previa de la fotografía" width="96" height="96">
+              <div class="info">
+                <p id="zNombre"></p>
+                <progress id="barra" max="100" value="0" aria-label="Progreso de la fotografía"></progress>
+                <p id="zTexto" role="status"></p>
+                <div class="fila">
+                  <button type="button" class="btn sec" id="cambiar">Cambiar fotografía</button>
+                  <button type="button" class="btn sec" id="quitar">Eliminar</button>
+                  <button type="button" class="btn sec" id="reintentar">Reintentar</button>
+                </div>
+              </div>
+            </div>
+            <input type="file" id="fotoInput" accept="image/jpeg,image/png,image/webp" hidden>
+          </div>
+        </div>
+
+        <p id="faltan" class="ayuda" aria-live="polite"></p>
+        <button class="btn" id="enviar" disabled>Enviar reporte</button>
+      </form>
+    </section>
+    <div id="perfil" class="card" hidden></div>
+    <div id="posts" class="feed"></div>
+    <p id="vacio" class="card" hidden>Aún no hay reportes.</p>
+  </main>
+
+  <aside class="lateral">
+    <section class="card">
+      <h2>Estados de un reporte</h2>
+      <ul class="leyenda">
+        <li><span class="estado e-pendiente">○ Pendiente</span> Aún no se atiende.</li>
+        <li><span class="estado e-proceso">◐ En proceso</span> El personal ya trabaja en él.</li>
+        <li><span class="estado e-resuelto">✓ Resuelto</span> La incidencia fue atendida.</li>
+      </ul>
+    </section>
+    <section class="card solo-personal">
+      <h2>Panel del personal</h2>
+      <p>Pendientes: <b id="n-pend">0</b></p>
+      <p>En proceso: <b id="n-proc">0</b></p>
+    </section>
+  </aside>
+</div>
+
+<dialog id="auth">
+  <form id="authForm" class="card">
+    <h2 id="authTitulo">Iniciar sesión</h2>
+    <label>Nombre<input name="nombre" id="campoNombre" maxlength="80" autocomplete="name"></label>
+    <label>Correo<input name="correo" type="email" required autocomplete="email"></label>
+    <label>Contraseña (mínimo 8 caracteres)<input name="password" type="password" required minlength="8" autocomplete="current-password"></label>
+    <p id="authError" class="error" role="alert"></p>
+    <div class="fila acciones">
+      <button type="button" class="btn sec" id="cambiar2">Crear cuenta</button>
+      <button class="btn">Continuar</button>
+      <button type="button" class="btn sec" id="cerrarAuth" aria-label="Cerrar">✕</button>
+    </div>
+  </form>
+</dialog>
+<p id="toast" role="status" hidden></p>
+</body>
+</html>

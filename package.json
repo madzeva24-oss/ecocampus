@@ -1,0 +1,8 @@
+{
+  "name": "ecocampus",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": { "start": "node --env-file=.env server.js",
+    "db": "node --env-file=.env scripts/crear_base.js" },
+  "dependencies": { "express": "^4.21.0", "multer": "^2.0.0", "mysql2": "^3.11.0" }
+}

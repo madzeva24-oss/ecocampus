@@ -231,4 +231,5 @@ app.get('/perfil/:id', (_q, res) => res.sendFile(path.join(__dirname, 'public', 
 app.use((e, _q, res, _n) => res.status(400).json({
   error: e.code === 'LIMIT_FILE_SIZE' ? 'La foto pesa más de 5 MB' : 'Solicitud inválida' }));
 
-app.listen(PORT, process.env.IP, () => console.log(`EcoCampus en https://ecocampus-wb75.onrender.com/`));
+app.listen(PORT, process.env.IP, () =>
+  console.log(`EcoCampus en http://localhost:${PORT}`));

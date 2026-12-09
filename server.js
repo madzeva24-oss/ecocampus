@@ -232,11 +232,11 @@ app.use((e, _q, res, _n) => res.status(400).json({
   error: e.code === 'LIMIT_FILE_SIZE' ? 'La foto pesa más de 5 MB' : 'Solicitud inválida' }));
 
 app.listen(PORT, process.env.IP, () => console.log(`EcoCampus en http://localhost:${PORT}`));
-```[cite: 20, 21]
+```[cite: 19]
 
-### Cómo aplicarlo y probar en Render
-* Sube o pega este archivo en tu repositorio de GitHub como `server.js` y confirma el commit[cite: 20, 21].
-* Ve a Render, abre tu servicio `ecocampus` y haz clic en **Manual Deploy** -> **Deploy latest commit**[cite: 20].
-* Revisa la pestaña **Logs** hasta que termine y pase a **Live**.
+### Cómo aplicarlo en GitHub y Render
+* Usa el archivo descargado (`server-final.js`) o copia el bloque anterior y reemplaza el contenido de `server.js` en tu repositorio de GitHub (`madzeva24-oss/ecocampus`), confirmando el cambio en `main`[cite: 19].
+* En Render, entra a **Deploys** de tu servicio `ecocampus` y haz clic en **Manual Deploy** -> **Deploy latest commit**[cite: 19].
+* Revisa la pestaña **Logs** hasta que termine el arranque y el servicio quede en **Live**[cite: 19].
 
-app.listen(PORT, process.env.IP, () => console.log(`EcoCampus en http://localhost:${PORT}`));
+¿Te avisa cuando termine el despliegue y me cuentas si ya quedó en **Live**?

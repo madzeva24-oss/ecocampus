@@ -4,8 +4,17 @@ const crypto = require('crypto'), path = require('path'), fs = require('fs');
 
 const { DB_HOST = 'localhost', DB_PORT = 3306, DB_USER = 'root', DB_PASS = '', DB_NAME = 'ecocampus',
         SECRET = 'cambia-esto', PORT = 3000 } = process.env;
-const pool = mysql.createPool({ host: DB_HOST, port: +DB_PORT, user: DB_USER, password: DB_PASS, allowPublicKeyRetrieval: true, database: DB_NAME,
-  charset: 'utf8mb4', connectionLimit: 10 });
+const pool = mysql.createPool({
+  host: DB_HOST,
+  port: +DB_PORT,
+  user: DB_USER,
+  password: DB_PASS,
+  database: DB_NAME,
+  allowPublicKeyRetrieval: true,
+  ssl: { minVersion: 'TLSv1.2', rejectUnauthorized: true },
+  charset: 'utf8mb4',
+  connectionLimit: 10
+});
 const UP = path.join(__dirname, 'uploads');
 fs.mkdirSync(UP, { recursive: true });
 
@@ -223,3 +232,16 @@ app.use((e, _q, res, _n) => res.status(400).json({
   error: e.code === 'LIMIT_FILE_SIZE' ? 'La foto pesa más de 5 MB' : 'Solicitud inválida' }));
 
 app.listen(PORT, process.env.IP, () => console.log(`EcoCampus en http://localhost:${PORT}`));
+```[cite: 19]
+
+### Qué no hace falta tocar de los otros dos archivos y qué revisar en `package.json`
+* **`app.js`:** No requiere cambios para la conexión a la base de datos ni para arrancar en Render[cite: 18].
+* **`package-lock_2.json`:** Es un lockfile generado automáticamente al instalar dependencias; no lo edites a mano (y en tu repositorio debe llamarse `package-lock.json` junto a `package.json`)[cite: 17, 20].
+* **`package.json` (en GitHub):** Asegúrate de que su script `"start"` sea `"node server.js"` sin `--env-file=.env`, ya que Render inyecta las variables de entorno directamente[cite: 19].
+
+### Pasos para aplicar el cambio y probar
+1. Reemplaza el contenido de `server.js` en tu repositorio de GitHub y confirma el cambio (*commit*)[cite: 19].
+2. Verifica que `package.json` tenga `"start": "node server.js"` y que en Render estén configuradas `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASS`, `DB_NAME=test` y `SECRET`[cite: 19].
+3. En Render, haz clic en **Manual Deploy** -> **Deploy latest commit** y revisa la pestaña **Logs** hasta que el servicio pase a **Live**.
+
+Si al arrancar vuelve a salir algún mensaje en los **Logs** de Render, pégalo aquí y lo vemos juntos.

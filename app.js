@@ -106,7 +106,8 @@ function subirFoto(file) {
   $('#barra').value = 0; estadoZona('subiendo', 'Subiendo fotografía… 0 %');
   const x = new XMLHttpRequest(), fd = new FormData();
   fd.append('foto', file);
-  x.open('POST', '/api/fotos'); x.setRequestHeader('Authorization', 'Bearer ' + sesion.token);
+  x.open('POST', '/api/fotos');
+  if (sesion?.token) x.setRequestHeader('Authorization', 'Bearer ' + sesion.token);
   x.upload.onprogress = e => {
     if (!e.lengthComputable || ultimo !== file) return;
     const p = Math.round(e.loaded / e.total * 100);

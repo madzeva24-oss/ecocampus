@@ -239,4 +239,4 @@ app.listen(PORT, process.env.IP, () => console.log(`EcoCampus en http://localhos
 * Ve a Render, abre tu servicio `ecocampus` y haz clic en **Manual Deploy** -> **Deploy latest commit**[cite: 20].
 * Revisa la pestaña **Logs** hasta que termine y pase a **Live**.
 
-Si al arrancar aparece algún error en los logs, mándame la captura y lo revisamos enseguida.
+app.listen(PORT, process.env.IP, () => console.log(`EcoCampus en http://localhost:${PORT}`));

@@ -232,9 +232,3 @@ app.use((e, _q, res, _n) => res.status(400).json({
   error: e.code === 'LIMIT_FILE_SIZE' ? 'La foto pesa más de 5 MB' : 'Solicitud inválida' }));
 
 app.listen(PORT, process.env.IP, () => console.log(`EcoCampus en http://localhost:${PORT}`));
-```[cite: 19]
-
-4. Haz clic en **Commit changes** en `main`.
-5. Ve a Render, entra a **Deploys** y pulsa **Manual Deploy** -> **Deploy latest commit** (fíjate que el código de commit del despliegue coincida con el que acabas de hacer en GitHub)[cite: 17].
-
-Si al terminar sigue apareciendo error, mándame una captura de los **Logs** con la línea del error para ver qué está pasando.

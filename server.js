@@ -3,7 +3,7 @@ const express = require('express'), multer = require('multer'), mysql = require(
 const crypto = require('crypto'), path = require('path'), fs = require('fs');
 
 const { DB_HOST = 'localhost', DB_PORT = 3306, DB_USER = 'root', DB_PASS = '', DB_NAME = 'ecocampus',
-        SECRET = 'cambia-esto', PORT = 3000 } = process.env;
+        SECRET = '1234', PORT = 3000 } = process.env;
 const pool = mysql.createPool({
   host: DB_HOST,
   port: +DB_PORT,
@@ -231,4 +231,4 @@ app.get('/perfil/:id', (_q, res) => res.sendFile(path.join(__dirname, 'public', 
 app.use((e, _q, res, _n) => res.status(400).json({
   error: e.code === 'LIMIT_FILE_SIZE' ? 'La foto pesa más de 5 MB' : 'Solicitud inválida' }));
 
-app.listen(PORT, process.env.IP, () => console.log(`EcoCampus en http://localhost:${PORT}`));
+app.listen(PORT, process.env.IP, () => console.log(`EcoCampus en https://ecocampus-wb75.onrender.com/`));
